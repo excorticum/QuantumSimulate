@@ -1,0 +1,7 @@
+streamlit>=1.40
+qiskit>=1.2
+qiskit-aer>=0.15
+numpy
+pandas
+matplotlib
+plotly
