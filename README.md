@@ -1,22 +1,24 @@
 # QuantumSimulate
 
-Dashboard éducatif multi-niveaux pour explorer et simuler l'informatique quantique (Streamlit + Qiskit).
+Dashboard éducatif multi-niveaux pour explorer l'informatique quantique.
 
-Du niveau néophyte à expert :
-- Premiers pas ludiques (pièce quantique, chat de Schrödinger, intrication)
-- Applications (chimie, finance, médecine)
-- Intrication, CHSH/Bell, PQC, téléportation, Grover, codes topologiques
-- Constructeur de circuits et éditeur de code
+## Site web (GitHub Pages)
+Une fois Pages activé :
+**https://excorticum.github.io/QuantumSimulate/**
 
-## Installation
+Le mockup interactif complet est dans `index.html` (Tailwind CSS, dégradés, tous les menus fonctionnels).
+
+## Prototype Streamlit complet
 ```bash
 pip install -r requirements.txt
 streamlit run quantum_dashboard_prototype.py
 ```
 
-## Niveaux
-- Découverte : analogies et simulations ludiques
-- Intermédiaire : circuits et probabilités
-- Avancé / Expert : formalisme et applications avancées
+## Espaces
+- Premiers pas (néophytes)
+- Applications (Chimie, Finance, Médecine)
+- Intrication, CHSH/Bell, PQC
+- Téléportation, Grover, Codes topologiques
+- Constructeur de circuits, Éditeur, Vue mathématique
 
-Le fichier principal `quantum_dashboard_prototype.py` contient l'application complète.
+Niveaux : Découverte → Intermédiaire → Avancé → Expert
