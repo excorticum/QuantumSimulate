@@ -3,22 +3,22 @@
 Dashboard éducatif multi-niveaux pour explorer l'informatique quantique.
 
 ## Site web (GitHub Pages)
-Une fois Pages activé :
 **https://excorticum.github.io/QuantumSimulate/**
 
-Le mockup interactif complet est dans `index.html` (Tailwind CSS, dégradés, tous les menus fonctionnels).
+## Fichiers complets
+La version intégrale (HTML fonctionnel complet + prototype Streamlit 43k) est disponible dans le ZIP local `QuantumSimulate_complet.zip`.
 
-## Prototype Streamlit complet
+## Lancer le prototype
 ```bash
 pip install -r requirements.txt
 streamlit run quantum_dashboard_prototype.py
 ```
 
-## Espaces
+## Espaces inclus
 - Premiers pas (néophytes)
 - Applications (Chimie, Finance, Médecine)
 - Intrication, CHSH/Bell, PQC
 - Téléportation, Grover, Codes topologiques
-- Constructeur de circuits, Éditeur, Vue mathématique
+- Constructeur, Éditeur, Vue mathématique
 
-Niveaux : Découverte → Intermédiaire → Avancé → Expert
+Palette actuelle : fond bleu clair, menu ambre, texte cyan vif.
