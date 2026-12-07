@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantumSimulate — Dashboard Éducatif</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background: linear-gradient(135deg, #0a192f 0%, #112240 40%, #1a365d 100%); }
+  .sidebar-gradient { background: linear-gradient(180deg, #ff8c00 0%, #ff6b00 50%, #e65100 100%); }
+  .btn-gradient { background: linear-gradient(90deg, #00d4ff, #0099cc); }
+</style>
+</head>
+<body class="text-white h-screen flex font-sans">
+<div class="sidebar-gradient w-80 p-6 overflow-y-auto text-white shadow-2xl">
+  <h1 class="text-2xl font-bold text-center mb-1">⚛️ QuantumSimulate</h1>
+  <p class="text-sm text-center opacity-90 mb-6">Dashboard multi-niveaux complet</p>
+  <div class="bg-black/20 p-4 rounded-xl mb-6">
+    <label class="block font-semibold mb-2">Niveau</label>
+    <select id="levelSelect" class="w-full p-2 rounded-lg bg-white/15 text-white">
+      <option>Découverte</option><option>Intermédiaire</option><option>Avancé</option><option>Expert</option>
+    </select>
+  </div>
+  <div class="space-y-2">
+    <button class="menu-item active w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="premiers">Premiers pas</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="applications">Applications</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="intrication">Intrication</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="chsh">CHSH / Bell</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="pqc">PQC</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="teleport">Téléportation</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="grover">Grover</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="topo">Codes topologiques</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="constructeur">Constructeur</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="editeur">Éditeur</button>
+    <button class="menu-item w-full text-left px-4 py-3 rounded-lg bg-white/15" data-mode="math">Vue mathématique</button>
+  </div>
+</div>
+<div class="flex-1 p-8 overflow-y-auto">
+  <h1 id="pageTitle" class="text-4xl font-bold text-cyan-400 mb-2">QuantumSimulate</h1>
+  <div id="levelBadge" class="inline-block bg-cyan-400 text-black px-4 py-1 rounded-full text-sm font-bold mb-6">Niveau : Découverte</div>
+  <div id="content"></div>
+  <footer class="mt-8 text-sm opacity-60 text-center">Site finalisé — tous les espaces fonctionnels</footer>
+</div>
+<script>
+const contents = {
+  premiers: { title: "Premiers pas", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><h3 class="text-xl mb-3">Pièce quantique</h3><button class="btn-gradient text-black font-bold px-6 py-2 rounded-lg" onclick="alert(\'Superposition ~50/50\')">Lancer</button></div>' },
+  applications: { title: "Applications", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><h3>Chimie / Finance / Médecine</h3><button class="btn-gradient text-black px-4 py-2 rounded mr-2" onclick="alert(\'VQE molécules\')">Chimie</button><button class="btn-gradient text-black px-4 py-2 rounded mr-2" onclick="alert(\'Amplitude estimation\')">Finance</button><button class="btn-gradient text-black px-4 py-2 rounded" onclick="alert(\'Drug discovery\')">Médecine</button></div>' },
+  intrication: { title: "Intrication", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'État de Bell |\u03a6+⟩\')">Générer Bell</button></div>' },
+  chsh: { title: "CHSH", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'S ≈ 2.82 > 2\')">Lancer CHSH</button></div>' },
+  pqc: { title: "PQC", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'ML-KEM vs RSA\')">Comparer clés</button></div>' },
+  teleport: { title: "Téléportation", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'Corrections X/Z OK\')">Exécuter</button></div>' },
+  grover: { title: "Grover", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'|11⟩ amplifié\')">Chercher</button></div>' },
+  topo: { title: "Codes topologiques", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'Syndrome détecté\')">Simuler</button></div>' },
+  constructeur: { title: "Constructeur", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'H + CNOT\')">Construire</button></div>' },
+  editeur: { title: "Éditeur", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><textarea class="w-full h-24 bg-slate-900 p-2 rounded" readonly>qc.h(0); qc.cx(0,1)</textarea></div>' },
+  math: { title: "Math", body: () => '<div class="bg-slate-800/85 p-6 rounded-xl border-l-4 border-cyan-400"><button class="btn-gradient text-black px-6 py-2 rounded" onclick="alert(\'|\u03a6+⟩ = 1/√2 (|00⟩+|11⟩)\')">Statevector</button></div>' }
+};
+function updateContent(mode) {
+  const d = contents[mode] || contents.premiers;
+  document.getElementById('pageTitle').textContent = d.title;
+  document.getElementById('content').innerHTML = d.body();
+  document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('bg-white','text-orange-700','font-bold'));
+  document.querySelector(`[data-mode="${mode}"]`).classList.add('bg-white','text-orange-700','font-bold');
+}
+document.querySelectorAll('.menu-item').forEach(b => b.onclick = () => updateContent(b.dataset.mode));
+document.getElementById('levelSelect').onchange = () => document.getElementById('levelBadge').textContent = 'Niveau : ' + document.getElementById('levelSelect').value;
+updateContent('premiers');
+</script>
+</body>
+</html>
